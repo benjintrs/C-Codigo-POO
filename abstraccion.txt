@@ -1,0 +1,37 @@
+from abc import ABC, abstractmethod
+
+class Vehiculo(ABC):
+    @abstractmethod
+    def arrancar(self):
+        pass
+
+class VehiculoElectrico(Vehiculo):
+    @abstractmethod
+    def cargar(self):
+        pass
+    
+class VehiculoGasolina(Vehiculo):
+    @abstractmethod
+    def llenar_tanque(self):
+        pass
+
+class Tesla(VehiculoElectrico):
+    def arrancar(self):
+        print("Tesla arrancando.")
+    def cargar(self):
+        print("Tesla cargando batería.")
+
+class Ford(VehiculoGasolina):
+    def arrancar(self):
+        print("Ford arrancando.")
+    def llenar_tanque(self):
+        print("Ford llenando tanque.")
+
+tesla = Tesla()
+ford = Ford()
+
+tesla.arrancar()
+tesla.cargar()
+
+ford.arrancar()
+ford.llenar_tanque()

@@ -1,0 +1,28 @@
+class Persona:
+    def __init__(self, nombre, apellido, edad, genero, carrera):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.edad = edad
+        self.genero = genero
+        self.carrera = carrera  # ← Corrección aquí
+ 
+    def __str__(self):
+        return (f"CLASE: Persona\n"
+                f"Nombre: {self.nombre} {self.apellido}\n"
+                f"Edad: {self.edad}\n"
+                f"Género: {self.genero}\n"
+                f"Carrera: {self.carrera}\n")  # ← Concatenado e indentado correctamente
+                
+
+class Estudiante(Persona):
+    def __init__(self, nombre, apellido, edad, genero, carrera, matricula):
+        super().__init__(nombre, apellido, edad, genero, carrera)  # ← Pasas carrera también
+        self.matricula = matricula
+ 
+    def __str__(self):
+        return (super().__str__() + 
+                f"Matrícula: {self.matricula}")
+ 
+estudiante1 = Estudiante("Ana", "García", 22, "Femenino", "Ingeniería", "123456")
+ 
+print(estudiante1)
